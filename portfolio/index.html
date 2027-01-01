@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Portfólio de infraestrutura de TI e cibersegurança de Daniel de Oliveira Ribeiro.">
+<title>Daniel Ribeiro | Portfólio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: técnico, confiante, sóbrio — um profissional de infra que mantém sistemas no ar.
+   IDEA: um painel de NOC (centro de operações) — rack de servidores, LEDs de status, escudo.
+   PICTURE: rack ilustrado com LEDs pulsando e um escudo com cadeado à frente.
+   COLOUR and TYPE: noite #0b1220 dominante, azul #0284c7 de apoio, ciano #06b6d4 acento, verde só nos LEDs "online". Space Grotesk + Inter.
+   LAYOUT: cabeçalho fixo, hero com texto + rack, faixas de projetos, competências, trajetória e contato, rodapé. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#f4f7fb,#0b1220);--bg2:light-dark(#e8eef6,#0f1a2e);--card:light-dark(#ffffff,#131f36);
+  --ink:light-dark(#0b1220,#e6edf7);--mute:light-dark(#4a5a70,#94a3b8);--line:light-dark(#d4dde9,#22314d);
+  --blue:#0284c7;--cyan:light-dark(#0891b2,#22d3ee);--ok:#22c55e;
+  --rack:light-dark(#1e293b,#1a2742);--rackline:light-dark(#334155,#2c3d5e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,96px) max(5vw,16px)}
+.alt{background:var(--bg2)}
+
+/* cabeçalho */
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px);max-width:1280px;margin:0 auto}
+.logo{font:700 18px "Space Grotesk",sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 25%,transparent)}
+.menu{display:flex;gap:4px;flex-wrap:wrap}
+.menu a{text-decoration:none;font-size:15px;color:var(--mute);padding:10px 12px;border-radius:8px}
+.menu a:hover,.menu a:focus-visible{color:var(--ink);background:var(--bg2)}
+.toggle{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:44px;height:44px;cursor:pointer}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,64px);align-items:center;min-height:min(78vh,720px)}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--mute);border:1px solid var(--line);padding:6px 12px;border-radius:999px;margin-bottom:20px}
+.status i{width:8px;height:8px;border-radius:50%;background:var(--ok)}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:700;letter-spacing:-.02em}
+.hero h1 span{color:var(--blue)}
+.hero h2{font-size:clamp(19px,2.2vw,24px);font-weight:500;color:var(--cyan);margin:14px 0 18px}
+.hero p{color:var(--mute);max-width:56ch;margin:0 0 28px;font-size:17px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn,.btn2{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s}
+.btn{background:var(--blue);color:#fff}
+.btn2{border:1px solid var(--line);background:var(--card)}
+.btn:hover,.btn2:hover{transform:translateY(-2px)}
+.btn:focus-visible,.btn2:focus-visible,.menu a:focus-visible,.toggle:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.btn svg,.btn2 svg{width:18px;height:18px}
+.art{width:100%;max-width:460px;justify-self:center}
+.art svg{width:100%;height:auto;display:block}
+.led{animation:blink 2.4s infinite}
+.led.d2{animation-delay:.8s}.led.d3{animation-delay:1.6s}
+@keyframes blink{0%,90%,100%{opacity:1}95%{opacity:.25}}
+.scan{animation:scan 4s ease-in-out infinite}
+@keyframes scan{0%,100%{transform:translateY(0)}50%{transform:translateY(150px)}}
+
+/* números */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:clamp(32px,5vw,56px)}
+.stats div{background:var(--card);padding:20px}
+.stats b{display:block;font:600 22px "Space Grotesk",sans-serif}
+.stats span{font-size:14px;color:var(--mute)}
+
+/* seções */
+.head{max-width:640px;margin-bottom:36px}
+.head h2{font-size:clamp(30px,4vw,42px)}
+.head p{color:var(--mute);margin:12px 0 0}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid4{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ic svg{width:26px;height:26px}
+.card h3{font-size:21px}
+.card p{margin:0;color:var(--mute)}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.card li{display:flex;gap:10px;align-items:baseline;color:var(--mute);font-size:15px}
+.card li::before{content:"";flex:none;width:6px;height:6px;border-radius:2px;background:var(--cyan);transform:translateY(-2px)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.tag{font-size:13px;font-weight:500;padding:5px 10px;border-radius:6px;background:var(--bg2);border:1px solid var(--line);white-space:nowrap}
+
+/* contato */
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--rack);color:#e6edf7;border-radius:20px;padding:clamp(28px,5vw,56px)}
+.contact h2{font-size:clamp(28px,4vw,40px)}
+.contact p{color:#94a3b8;margin:12px 0 0}
+.links{display:grid;gap:12px}
+.links a{display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:12px;background:#0b1220;border:1px solid #2c3d5e;text-decoration:none;min-height:56px}
+.links a:hover{border-color:#22d3ee}
+.links svg{width:22px;height:22px;flex:none;color:#22d3ee}
+.links small{display:block;color:#94a3b8;font-size:13px}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+
+footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .art{max-width:320px;grid-row:2}
+  .contact{grid-template-columns:minmax(0,1fr)}
+  .toggle{display:grid;place-items:center}
+  .menu{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px}
+  .menu.open{display:flex}
+}
+@media(max-width:520px){.grid4{grid-template-columns:minmax(0,1fr)}.btns a{width:100%;justify-content:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a href="#inicio" class="logo"><i aria-hidden="true"></i>Daniel Ribeiro</a>
+    <button class="toggle" id="toggle" aria-label="Abrir menu" aria-expanded="false">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <div class="menu" id="menu">
+      <a href="#inicio">Início</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#competencias">Competências</a>
+      <a href="certificacoes.html">Certificações</a>
+      <a href="#contato">Contato</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="inicio" class="band">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="status"><i aria-hidden="true"></i>Disponível para novas oportunidades</div>
+          <h1>Daniel de <span>Oliveira Ribeiro</span></h1>
+          <h2>Infraestrutura de TI &amp; Cibersegurança</h2>
+          <p>Especialista no gerenciamento de infraestruturas críticas, segurança defensiva e administração de redes. Focado na mitigação de riscos, automação de processos operacionais e resiliência de sistemas.</p>
+          <div class="btns">
+            <a href="#projetos" class="btn">Ver projetos
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="Curriculo_Daniel_Infraestrutura.pdf" class="btn2" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Currículo Infraestrutura</a>
+            <a href="curriculo-suporte.pdf" class="btn2" download>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Currículo Suporte</a>
+          </div>
+        </div>
+
+        <div class="art">
+          <svg viewBox="0 0 400 420" role="img" aria-label="Ilustração de rack de servidores protegido por um escudo">
+            <defs>
+              <linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e7490"/><stop offset="1" stop-color="#0b1220"/></linearGradient>
+              <linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22d3ee" stop-opacity="0"/><stop offset=".5" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></linearGradient>
+              <clipPath id="cr"><rect x="70" y="40" width="260" height="250" rx="14"/></clipPath>
+              <g id="unit">
+                <rect width="228" height="46" rx="6" fill="#0f1a2e" stroke="#2c3d5e" stroke-width="2"/>
+                <rect x="70" y="14" width="120" height="5" rx="2.5" fill="#334155"/>
+                <rect x="70" y="26" width="84" height="5" rx="2.5" fill="#334155"/>
+                <g fill="#1e293b"><rect x="200" y="12" width="6" height="22" rx="2"/><rect x="210" y="12" width="6" height="22" rx="2"/></g>
+              </g>
+            </defs>
+            <ellipse cx="200" cy="300" rx="150" ry="14" fill="#000" opacity=".18"/>
+            <rect x="70" y="40" width="260" height="250" rx="14" fill="#1a2742" stroke="#0284c7" stroke-width="3"/>
+            <rect x="70" y="40" width="260" height="6" rx="3" fill="#38bdf8" opacity=".5"/>
+            <use href="#unit" x="86" y="60"/><use href="#unit" x="86" y="116"/><use href="#unit" x="86" y="172"/><use href="#unit" x="86" y="228"/>
+            <g>
+              <circle class="led" cx="112" cy="83" r="6" fill="#22c55e"/><circle class="led d2" cx="132" cy="83" r="6" fill="#22c55e"/>
+              <circle class="led d3" cx="112" cy="139" r="6" fill="#22c55e"/><circle class="led" cx="132" cy="139" r="6" fill="#22d3ee"/>
+              <circle class="led d2" cx="112" cy="195" r="6" fill="#22c55e"/><circle class="led d3" cx="132" cy="195" r="6" fill="#22c55e"/>
+              <circle class="led" cx="112" cy="251" r="6" fill="#22c55e"/><circle class="led d2" cx="132" cy="251" r="6" fill="#0284c7"/>
+            </g>
+            <g clip-path="url(#cr)"><rect class="scan" x="70" y="40" width="260" height="60" fill="url(#gl)"/></g>
+            <ellipse cx="200" cy="404" rx="70" ry="9" fill="#000" opacity=".22"/>
+            <path d="M200 236c42 0 74 14 74 14v66c0 50-74 84-74 84s-74-34-74-84v-66s32-14 74-14z" fill="url(#gs)" stroke="#22d3ee" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M200 246c34 0 62 11 62 11" stroke="#a5f3fc" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+            <path d="M188 308v-12c0-8 24-8 24 0v12" stroke="#22d3ee" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <rect x="180" y="306" width="40" height="32" rx="6" fill="#22d3ee"/>
+            <circle cx="200" cy="320" r="4" fill="#0b1220"/><rect x="198" y="320" width="4" height="9" rx="2" fill="#0b1220"/>
+          </svg>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div><b>Wazuh SIEM</b><span>Monitoramento de segurança</span></div>
+        <div><b>pfSense</b><span>Firewall, VLAN e VPN</span></div>
+        <div><b>Zabbix</b><span>Observabilidade de ativos</span></div>
+        <div><b>ITIL v5 · MD-102</b><span>Certificações em serviços e endpoints</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projetos" class="band alt">
+    <div class="wrap">
+      <div class="head">
+        <h2>Projetos em destaque</h2>
+        <p>Trabalhos práticos em segurança defensiva, redes e automação de operações.</p>
+      </div>
+      <div class="grid3" id="projList"></div>
+    </div>
+  </section>
+
+  <section id="competencias" class="band">
+    <div class="wrap">
+      <div class="head">
+        <h2>Competências técnicas</h2>
+        <p>Do servidor ao usuário final: administração, proteção, monitoramento e suporte ao ambiente.</p>
+      </div>
+      <div class="grid4" id="skillList"></div>
+    </div>
+  </section>
+
+  <section id="contato" class="band alt">
+    <div class="wrap">
+      <div class="contact">
+        <div>
+          <h2>Vamos conversar?</h2>
+          <p>Aberto a oportunidades em infraestrutura, redes e segurança da informação. Entre em contato pelos canais ao lado.</p>
+        </div>
+        <div class="links">
+          <!-- Substitua os href e textos abaixo pelos seus contatos reais -->
+          <a href="https://www.linkedin.com/in/daniel-ribeiro-02500b1a6/">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V21h-4z"/></svg>
+            <span>LinkedIn<small>linkedin.com/in/daniel-ribeiro-02500b1a6</small></span></a>
+          <a href="https://github.com/Dan-ribeiro">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.1.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            <span>GitHub<small>github.com/Dan-ribeiro</small></span></a>
+          <a href="mailto:danieloliveirar14@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            <span>E-mail<small>danieloliveirar14@gmail.com</small></span></a>
+        </div>
+      </div>
+      
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> Daniel de Oliveira Ribeiro</span>
+    <span>Infraestrutura de TI &amp; Cibersegurança</span>
+  </div>
+</footer>
+
+<script>
+{
+  const I = {
+    shield:'<path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    net:'<circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5M12 12l6 5"/>',
+    chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+    win:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/>',
+    server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>',
+    lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+    headset:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/><path d="M19 20a3 3 0 0 1-3 2h-3"/>',
+    badge:'<circle cx="12" cy="9" r="6"/><path d="m9 14-2 8 5-3 5 3-2-8"/><path d="m10 9 1.5 1.5L14 8"/>'
+  };
+  const svg = k => `<div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg></div>`;
+
+  const projetos = [
+    {i:'shield', t:'Cibersegurança e defesa', d:'Estratégias de segurança defensiva e monitoramento proativo utilizando Wazuh SIEM.', tags:['Wazuh SIEM','Hardening','SecOps']},
+    {i:'net', t:'Infraestrutura de redes', d:'Administração de redes, roteamento, segmentação, firewall e VPN.', tags:['Routing','pfSense','VLAN / VPN']},
+    {i:'chart', t:'Monitoramento e automação', d:'Monitoramento de ativos e automação de processos operacionais.', tags:['Zabbix','PowerShell','Python']}
+  ];
+  const skills = [
+    {i:'win', t:'Windows e Active Directory', l:['Administração de Windows','Active Directory','Usuários, grupos e permissões','Políticas de grupo (GPO)']},
+    {i:'server', t:'Infraestrutura e redes', l:['Roteamento e VLANs','Firewall e VPN','Windows Server e Linux','Proxmox e virtualização']},
+    {i:'lock', t:'Cibersegurança', l:['Wazuh SIEM','Políticas de segurança','Hardening de sistemas','Monitoramento defensivo']},
+    {i:'code', t:'Monitoramento e automação', l:['Zabbix e OCS Inventory','Python','PowerShell','Automação em Batch']},
+    {i:'headset', t:'Suporte e Service Desk', l:['Atendimento a usuários N1 e N2','Gestão de chamados e SLA','Gerenciamento de incidentes e requisições','Suporte a endpoints e Microsoft 365']},
+    {i:'badge', t:'Certificações', id:'certificacoes', l:['ISO/IEC 27001','ITIL v5 Foundation','Microsoft MD-102 (Endpoint Administrator)','HDI']}
+  ];
+
+  document.getElementById('projList').innerHTML = projetos.map(p =>
+    `<article class="card">${svg(p.i)}<h3>${p.t}</h3><p>${p.d}</p><div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div></article>`).join('');
+  document.getElementById('skillList').innerHTML = skills.map(s =>
+    `<article class="card"${s.id?` id="${s.id}"`:''}>${svg(s.i)}<h3>${s.t}</h3><ul>${s.l.map(x=>`<li>${x}</li>`).join('')}</ul></article>`).join('');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const menu = document.getElementById('menu'), tg = document.getElementById('toggle');
+  tg.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    tg.setAttribute('aria-expanded', open);
+  });
+  menu.addEventListener('click', e => {
+    if (e.target.tagName === 'A') { menu.classList.remove('open'); tg.setAttribute('aria-expanded', false); }
+  });
+}
+</script>
+</body>
+</html>
